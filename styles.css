@@ -1,0 +1,85 @@
+* { box-sizing: border-box; }
+
+:root {
+  --utxj-navy: #08051f;
+  --utxj-navy-soft: #17374a;
+  --utxj-teal: #087d91;
+  --utxj-lime: #84cc16;
+  --utxj-white: #ffffff;
+  --utxj-surface: #f4f7f8;
+  --utxj-text: #101827;
+  --utxj-error: #b91c1c;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--utxj-surface);
+  color: var(--utxj-text);
+}
+
+header {
+  background: var(--utxj-navy);
+  color: var(--utxj-white);
+  padding: .75rem 1.25rem;
+  border-bottom: 4px solid var(--utxj-lime);
+}
+.marca { display: flex; align-items: center; gap: .8rem; max-width: 900px; margin: 0 auto; }
+.logo-utxj { width: 64px; height: 64px; object-fit: cover; border-radius: .5rem; }
+header h1 { margin: 0 0 .25rem; font-size: 1.4rem; }
+header p  { margin: 0; opacity: .9; font-size: .9rem; }
+
+main { max-width: 900px; margin: 0 auto; padding: 1rem; }
+
+.banner-utxj {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: .75rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 14px rgba(8, 5, 31, .18);
+}
+
+.controles { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+
+button {
+  border: 0;
+  border-radius: .5rem;
+  padding: .75rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--utxj-lime);
+  color: var(--utxj-navy);
+}
+button:hover { filter: brightness(1.08); }
+button.secundario { background: var(--utxj-teal); color: var(--utxj-white); }
+button.activo { background: #b91c1c; }
+
+.datos {
+  background: #fff;
+  border-radius: .75rem;
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+.datos p { margin: .35rem 0; }
+
+.estado { font-weight: 600; min-height: 1.2em; }
+.estado.error { color: var(--utxj-error); }
+.estado.ok { color: var(--utxj-teal); }
+
+#mapa {
+  height: 55vh;
+  min-height: 320px;
+  border-radius: .75rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.15);
+}
+
+@media (max-width: 600px) {
+  .logo-utxj { width: 52px; height: 52px; }
+  .banner-utxj { max-height: 150px; object-position: 58% center; }
+  .controles button { flex: 1 1 100%; }
+}

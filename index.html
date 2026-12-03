@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08051f" />
+  <title>GeoPWA UTXJ</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./utxj-logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./utxj-logo.png" />
+
+  <!-- Leaflet (hoja de estilos y script) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="marca">
+      <img src="./utxj-logo.png" alt="Universidad Tecnológica de Xico" class="logo-utxj" />
+      <div>
+        <h1>GeoPWA UTXJ</h1>
+        <p>Geolocalización y mapas interactivos</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <img src="./utxj-banner.png" alt="UTXJ - Universidad Tecnológica de Xicotepec de Juárez" class="banner-utxj" />
+
+    <section class="controles">
+      <button id="btn-ubicar">Obtener Ubicación</button>
+      <button id="btn-seguir" class="secundario">Iniciar seguimiento</button>
+      <button id="btn-vibrar" class="secundario">Probar vibración</button>
+    </section>
+
+    <section class="datos">
+      <p><strong>Coordenadas:</strong> <span id="coordenadas">Esperando coordenadas...</span></p>
+      <p><strong>Precisión:</strong> <span id="precision">—</span></p>
+      <p><strong>Destino:</strong> <span id="destino">Toca el mapa para fijar un destino</span></p>
+      <p><strong>Distancia al destino:</strong> <span id="distancia">—</span></p>
+      <p id="estado" class="estado" role="status"></p>
+    </section>
+
+    <div id="mapa" aria-label="Mapa interactivo"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
