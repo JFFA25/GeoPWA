@@ -1,4 +1,4 @@
-const CACHE_NAME = 'geopwa-utxj-v2';
+const CACHE_NAME = 'geopwa-utxj-v3';
 const ASSETS = [
   './',
   './index.html',

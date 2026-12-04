@@ -53,12 +53,15 @@ function distanciaMetros(a, b) {
 }
 
 function vibrar(patron) {
-  if ('vibrate' in navigator) {
-    navigator.vibrate(patron);
-    return true;
+  if (typeof navigator.vibrate !== 'function') return null;
+  return navigator.vibrate(patron);
+}
+
+function explicarFalloVibracion(resultado) {
+  if (resultado === null) {
+    return 'La vibración no está disponible en este navegador. En iPhone y iPad, los sitios web no pueden activar la vibración.';
   }
-  mostrarEstado('Este dispositivo o navegador no soporta la Vibration API.', 'error');
-  return false;
+  return 'El navegador rechazó la vibración. Comprueba que el dispositivo la permita y vuelve a intentarlo.';
 }
 
 // ---------- Mapa (se crea una sola vez) ----------
@@ -121,8 +124,13 @@ function revisarLlegada(actual) {
 
   if (d <= RADIO_LLEGADA_M && !yaLlego) {
     yaLlego = true;
-    vibrar([300, 100, 300, 100, 600]); // patrón táctil al llegar
-    mostrarEstado('¡Llegaste a tu destino!', 'ok');
+    const resultadoVibracion = vibrar([300, 100, 300, 100, 600]);
+    mostrarEstado(
+      resultadoVibracion === true
+        ? '¡Llegaste a tu destino!'
+        : `¡Llegaste a tu destino! ${explicarFalloVibracion(resultadoVibracion)}`,
+      resultadoVibracion === true ? 'ok' : 'error'
+    );
   }
 }
 
@@ -172,7 +180,11 @@ btnSeguir.addEventListener('click', () => {
 
 // Botón de vibración manual
 btnVibrar.addEventListener('click', () => {
-  if (vibrar([200, 100, 200])) mostrarEstado('Vibración enviada.', 'ok');
+  const resultadoVibracion = vibrar([200, 100, 200]);
+  mostrarEstado(
+    resultadoVibracion === true ? '¡El teléfono vibró!' : explicarFalloVibracion(resultadoVibracion),
+    resultadoVibracion === true ? 'ok' : 'error'
+  );
 });
 
 // ---------- Service Worker ----------
